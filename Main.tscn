@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bs5e86fg3c3oc"]
+
+[ext_resource type="Script" path="res://Scripts/View/SimulationManager.cs" id="1_sim"]
+[ext_resource type="Script" path="res://Scripts/View/OrbitCamera.cs" id="2_cam"]
+[ext_resource type="Script" path="res://Scripts/UI/SimulationHud.cs" id="3_hud"]
+
+[sub_resource type="Environment" id="Environment_space"]
+background_mode = 1
+background_color = Color(0.015, 0.02, 0.035, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.18, 0.22, 0.3, 1)
+ambient_light_energy = 0.4
+glow_enabled = true
+glow_intensity = 0.9
+glow_bloom = 0.25
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_sim")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_space")
+
+[node name="OrbitCamera" type="Camera3D" parent="."]
+far = 1000.0
+script = ExtResource("2_cam")
+
+[node name="HudLayer" type="CanvasLayer" parent="."]
+
+[node name="SimulationHud" type="Control" parent="HudLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_hud")
